@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>シンプルなToDoリスト</title>
+    </head>
+    <body>
+        <h1>シンプルなToDoリスト</h1>
+        
+        <h2>現在のタスク</h2>
+        <ul>
+            {% for todo in todos %}
+            <li>
+                {% if todo.done %}
+                    ✅ [完了]
+                {% else %}
+                    ⬜ [未完了]
+                {% endif %}
+            
+                - {{ todo.content }}
+
+                <a href="{{ url_for('complete_todo', todo_id=todo.id) }}">
+                    [状態を変更]
+                </a>
+            
+                <form method="POST" action="{{ url_for('delete_todo', todo_id=todo.id) }}" style="display: inline;">
+                    <button type="submit">削除</button>
+                </form>
+
+            </li>
+            {% endfor %}
+        </ul>
+
+        <h2>新しいタスクを追加</h2>
+        <form method="POST" action="/add">
+            <input type="text" name="content" placeholder="新しいタスクを入力" required>
+            <button type="submit">追加</button>
+        </form>
+    </body>
+</html>
